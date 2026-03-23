@@ -8,10 +8,10 @@ class LoginPage(BasePage):
     # Selectors
     USERNAME_INPUT = '#username'
     PASSWORD_INPUT = '#password'
-    LOGIN_BUTTON = '#login'
-    ERROR_MESSAGE = '.error-message'
-    SUCCESS_MESSAGE = '.post-title'
-    LOGOUT_BUTTON = 'a[href*="logout"]'
+    LOGIN_BUTTON = '#submit'
+    ERROR_MESSAGE = '#error'
+    SUCCESS_MESSAGE = '.post-content strong'
+    LOGOUT_BUTTON = 'a.wp-block-button__link'
 
     # URL
     LOGIN_PAGE_URL = 'https://practicetestautomation.com/practice-test-login/'

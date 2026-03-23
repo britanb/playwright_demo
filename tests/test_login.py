@@ -1,5 +1,5 @@
 import pytest
-from pytest_bdd import scenarios, given, when, then
+from pytest_bdd import scenarios, given, when, then, parsers
 from pages.login_page import LoginPage
 
 # Load feature files
@@ -20,12 +20,12 @@ def navigate_to_login(login_page):
 
 
 # When Steps
-@when('I enter username "<username>"')
+@when(parsers.parse('I enter username "{username}"'))
 def enter_username(login_page, username):
     login_page.enter_username(username)
 
 
-@when('I enter password "<password>"')
+@when(parsers.parse('I enter password "{password}"'))
 def enter_password(login_page, password):
     login_page.enter_password(password)
 
@@ -43,10 +43,11 @@ def click_login_button_empty(login_page):
 # Then Steps
 @then("I should see the dashboard")
 def verify_dashboard(login_page):
+    login_page.page.wait_for_url("**/logged-in-successfully/**", timeout=10000)
     assert login_page.is_logout_button_visible(), "Should see logout button (dashboard)"
 
 
-@then('I should see the success message "<expected_message>"')
+@then(parsers.parse('I should see the success message "{expected_message}"'))
 def verify_success_message(login_page, expected_message):
     success_msg = login_page.get_success_message()
     assert expected_message in success_msg, f"Expected '{expected_message}' in '{success_msg}'"
@@ -54,6 +55,7 @@ def verify_success_message(login_page, expected_message):
 
 @then("I should see an error message")
 def verify_error_message(login_page):
+    login_page.page.wait_for_selector(LoginPage.ERROR_MESSAGE, timeout=5000)
     assert login_page.is_error_message_visible(), "Should see error message"
 
 
@@ -64,4 +66,5 @@ def verify_login_page(login_page):
 
 @then("I should see a validation error")
 def verify_validation_error(login_page):
+    login_page.page.wait_for_selector(LoginPage.ERROR_MESSAGE, timeout=10000)
     assert login_page.is_error_message_visible(), "Should see validation error"
