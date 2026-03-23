@@ -1,0 +1,7 @@
+{
+  "name": "playwright_demo",
+  "version": "1.0.0",
+  "description": "Playwright automation framework with BDD approach using Python",
+  "author": "Samson",
+  "license": "MIT"
+}
